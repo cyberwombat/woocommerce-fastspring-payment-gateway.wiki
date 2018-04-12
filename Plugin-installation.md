@@ -45,7 +45,7 @@ Open your terminal app (Found under Applications » Utilities in OSX). The first
 
     cd ~/Desktop
 
-	The next step will create our private key:
+The next step will create our private key:
 
     openssl genrsa -out privatekey.pem 2048
 
