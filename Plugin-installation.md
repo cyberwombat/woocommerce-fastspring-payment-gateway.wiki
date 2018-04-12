@@ -1,4 +1,4 @@
-# WooCommerce FastSpring Plugin installation
+
 
 ## Requirements
 
