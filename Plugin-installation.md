@@ -2,10 +2,10 @@
 
 ## Requirements
 
-Hosting server with PHP 5.6.0+ (recommended latest stable version of PHP)
-WordPress 4.8 or newer
-WooCommerce 3.0 or newer
-A FastSpring account
+* Hosting server with PHP 5.6.0+ (recommended latest stable version of PHP)
+* WordPress 4.8 or newer
+* WooCommerce 3.0 or newer
+* A FastSpring account
 
 ## Plugin installation
 
