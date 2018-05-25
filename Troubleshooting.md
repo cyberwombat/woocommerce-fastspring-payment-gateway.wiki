@@ -18,6 +18,6 @@ If any of these are invalid it will yield such an error. Ensure your storefront 
 
 This error stems from an invalid storefront path. Ensure this path is correct.
 
-## Webhooks failing
+## Webhooks failing / Orders not marked completed
 
-Sometimes FastSpring encounters issue creating a secure connection for webhooks. If webhooks are failing some of the time try changing your webhook URL from `https` to `http`.
+IF orders are not marked completed - possibly also issues with bad receipt URLs, then it's possible there is a webhook issue. Inspect the plugin status log to see if the webhook is called but may be failing.  Sometimes FastSpring encounters issue creating a secure connection for webhooks and no information is logged on the WP side. If this occurs try changing your webhook URL from `https` to `http`. Additional information can also be obtained from the FS webhook activity logs found under the FS dashboard in Integrations > Webhooks > Recent Activity.
