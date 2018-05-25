@@ -1,14 +1,6 @@
 If you experience an issue running the plugin refer to this document to see if your issue is addressed. Please first open the developer console and note any errors in red. View [instructions](https://webmasters.stackexchange.com/a/77337/65893) to open the console for various browsers.
 
-As the data is sent to FS in the form of JavaScript it is helpful to inspect the payload sent. Normally this data is encrypted but by setting [SCRIPT_DEBUG](https://codex.wordpress.org/Debugging_in_WordPress#SCRIPT_DEBUG) to true as well as potentially modifying the JS file in `assets/js/fastspring-checkout.js` to dump to console (there is away to just imspect variables without modifying but this is an easy workaround) by adding the line `console.log(session)` in the `launchFastspring` function such as:
-````
-function launchFastSpring (session) {
-  console.log(session) 
-  fastspring.builder.secure(session.payload, session.key)
-  fastspring.builder.checkout()
-}
-````
-Be sure to clear your cache and retry loading the checkout page. This will cause the content of the payload to be dumped to the web inspector console.
+As the data is sent to FS in the form of JavaScript it is helpful to inspect the payload sent. Normally this data is encrypted but by setting [SCRIPT_DEBUG](https://codex.wordpress.org/Debugging_in_WordPress#SCRIPT_DEBUG) to true the payload will be sent unencrypted and debug information will be dumped to console. The payload itself can be inspected by looking for this line in the console: `[FastSpring API] Input`. One of these lines, when expanded, will have the `secure` object which is the payload sent to FS.
 
 ## Popup doesn't open
 If the popup appears to open and close immediately it's often due to a `payload-invalid` error. You can open your [developer console](https://webmasters.stackexchange.com/questions/8525/how-do-i-open-the-javascript-console-in-different-browsers) and look for errors. You may see something like this in red:
@@ -25,3 +17,7 @@ If any of these are invalid it will yield such an error. Ensure your storefront 
 ## ERR_CERT_COMMON_NAME_INVALID 
 
 This error stems from an invalid storefront path. Ensure this path is correct.
+
+## Webhooks failing
+
+Sometimes FastSpring encounters issue creating a secure connection for webhooks. If webhooks are failing some of the time try changing your webhook URL from `https` to `http`.
