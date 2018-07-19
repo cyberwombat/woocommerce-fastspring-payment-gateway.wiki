@@ -3,3 +3,4 @@ Documentation and installation process for the WooCommerce FastSpring Gateway Wo
 * [[Plugin installation|Plugin-installation]]
 * [[Subscriptions|Subscriptions]]
 * [[Troubleshooting| Troubleshooting]]
+* [[Caveats| Caveats]]
